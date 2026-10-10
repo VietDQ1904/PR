@@ -1,0 +1,103 @@
+.app {
+  min-height: 100vh;
+  padding: 40px 20px;
+}
+
+.container {
+  width: min(900px, 100%);
+  margin: 0 auto;
+  text-align: center;
+}
+
+h1 {
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  margin-bottom: 30px;
+  opacity: 0.7;
+}
+
+.camera-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #111;
+  aspect-ratio: 16 / 9;
+}
+
+.camera {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.camera-placeholder {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: white;
+  background: #111;
+}
+
+.controls {
+  margin: 24px 0;
+}
+
+.button {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.stop {
+  background: #d33;
+  color: white;
+}
+
+.status {
+  margin: 16px 0;
+}
+
+.error {
+  color: #d33;
+}
+
+.result {
+  margin: 30px auto;
+  padding: 24px;
+  max-width: 500px;
+
+  border: 1px solid #ddd;
+  border-radius: 16px;
+}
+
+.result h2 {
+  margin-top: 0;
+}
+
+.class-name {
+  font-size: 36px;
+  font-weight: bold;
+  margin: 16px 0;
+  text-transform: capitalize;
+}
+
+.confidence {
+  font-size: 18px;
+}
+
+.interval {
+  opacity: 0.6;
+  font-size: 14px;
+}

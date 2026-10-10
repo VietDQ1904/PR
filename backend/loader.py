@@ -1,16 +1,6 @@
-import torch
-import json, random
-import numpy as np
-import pandas as pd
-import matplotlib.pyplot as plt
-import seaborn as sns
-from PIL import Image
-
-from torchvision import transforms, models
-from torch.utils.data import Dataset
-from torch.utils.data import DataLoader
+import torch, json
+from torchvision import models
 import torch.nn as nn
-from pathlib import Path
 
 device = torch.device(
     "cuda" if torch.cuda.is_available() else "cpu"
@@ -85,7 +75,7 @@ def load_model(model_name, num_classes):
 
     model = create_model(model_name, num_classes)
     model_path = (
-        f"model_training/train/best_{model_name}.pth"
+        f"../model_training/train/best_{model_name}.pth"
     )
 
     model.load_state_dict(
@@ -100,7 +90,7 @@ def load_model(model_name, num_classes):
 
 def load_classes():
     with open(
-        "model_training/train/class_to_idx.json",
+        "../model_training/train/class_to_idx.json",
         "r",
         encoding="utf-8"
     ) as f:
