@@ -1,0 +1,12 @@
+path: D:\Python\PR\model_training\saved_metadata\yolo_pipeline
+train: train/images
+val: val/images
+test: test/images
+names:
+  0: cardboard
+  1: glass
+  2: metal
+  3: paper
+  4: plastic
+  5: trash
+nc: 6

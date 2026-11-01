@@ -1,3 +1,9 @@
 *.pth
 *.png
 *.json
+*.pt
+*.jpg
+*.csv
+*.txt
+data_detection/
+models/

@@ -1,103 +1,60 @@
-.app {
-  min-height: 100vh;
-  padding: 40px 20px;
+
+.image-section {
+  margin-top: 25px;
 }
 
-.container {
-  width: min(900px, 100%);
-  margin: 0 auto;
-  text-align: center;
-}
-
-h1 {
-  margin-bottom: 8px;
-}
-
-.subtitle {
-  margin-bottom: 30px;
-  opacity: 0.7;
-}
-
+.image-wrapper,
 .camera-wrapper {
   position: relative;
   width: 100%;
-  max-width: 800px;
-  margin: 0 auto;
+  max-width: 900px;
+  margin: 20px auto;
   overflow: hidden;
-  border-radius: 16px;
+  border-radius: 12px;
   background: #111;
-  aspect-ratio: 16 / 9;
 }
 
+.preview-image,
 .camera {
   display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
+  object-fit: contain;
 }
 
-.camera-placeholder {
+.bounding-box-overlay {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
 
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  color: white;
-  background: #111;
+.capture-button {
+  display: block;
+  margin: 15px auto;
 }
 
 .controls {
-  margin: 24px 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 20px 0;
 }
 
-.button {
-  padding: 12px 24px;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-  font-size: 16px;
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
-.stop {
-  background: #d33;
-  color: white;
-}
+@media (max-width: 600px) {
+  .controls {
+    flex-direction: column;
+  }
 
-.status {
-  margin: 16px 0;
-}
-
-.error {
-  color: #d33;
-}
-
-.result {
-  margin: 30px auto;
-  padding: 24px;
-  max-width: 500px;
-
-  border: 1px solid #ddd;
-  border-radius: 16px;
-}
-
-.result h2 {
-  margin-top: 0;
-}
-
-.class-name {
-  font-size: 36px;
-  font-weight: bold;
-  margin: 16px 0;
-  text-transform: capitalize;
-}
-
-.confidence {
-  font-size: 18px;
-}
-
-.interval {
-  opacity: 0.6;
-  font-size: 14px;
+  .controls .button {
+    width: 100%;
+  }
 }

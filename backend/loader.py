@@ -1,6 +1,7 @@
 import torch, json
 from torchvision import models
 import torch.nn as nn
+from ultralytics import YOLO
 
 device = torch.device(
     "cuda" if torch.cuda.is_available() else "cpu"
@@ -75,7 +76,7 @@ def load_model(model_name, num_classes):
 
     model = create_model(model_name, num_classes)
     model_path = (
-        f"../model_training/train/best_{model_name}.pth"
+        f"../model_training/trained_models/classification/best_{model_name}.pt"
     )
 
     model.load_state_dict(
@@ -90,7 +91,7 @@ def load_model(model_name, num_classes):
 
 def load_classes():
     with open(
-        "../model_training/train/class_to_idx.json",
+        "../model_training/saved_metadata/class_to_idx.json",
         "r",
         encoding="utf-8"
     ) as f:
@@ -107,3 +108,9 @@ def load_classes():
     ]
 
     return idx_to_class, class_names
+
+def load_annotation_model(model_name):
+    model_path = f"../model_training/train_annotation/{model_name}.pt"
+    model = YOLO(model_path)
+
+
