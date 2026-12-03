@@ -47,7 +47,6 @@ app.add_middleware(
 
 
 MODEL_NAME = "ResNet50"
-
 CONFIDENCE_THRESHOLD = 0.60
 
 idx_to_class, class_names = load_classes()

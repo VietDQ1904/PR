@@ -28,7 +28,6 @@ interface Prediction {
 }
 
 const API_URL = 'http://127.0.0.1:8000'
-const DETECTION_CONFIDENCE = 0.25
 
 function App() {
   const videoRef = useRef<HTMLVideoElement | null>(null)
@@ -245,6 +244,7 @@ useEffect(() => {
       const formData = new FormData()
 
       formData.append('file', selectedFile)
+      console.log(123, selectedFile);
 
       const response = await fetch(`${API_URL}/predict`, {
         method: 'POST',
@@ -613,22 +613,6 @@ useEffect(() => {
               Detection:
               {' '}
               {prediction.detection_time.toFixed(2)} ms
-            </div>
-
-            {/* DETECTIONS */}
-            <div className="detections">
-              {prediction.detections.map((detection, index) => (
-                <div
-                  className="detection-row"
-                  key={`${detection.class_id}-${index}`}
-                >
-                  <span>{detection.class_name}</span>
-
-                  <span>
-                    {(detection.confidence * 100).toFixed(2)}%
-                  </span>
-                </div>
-              ))}
             </div>
 
             {/* CLASS PROBABILITIES */}
